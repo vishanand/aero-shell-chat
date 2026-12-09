@@ -4,7 +4,7 @@ Two light-mode styles for stock specShell on KDE Plasma. The installer fetches a
 
 | Frutiger Aero | Windows Vista Aero |
 | --- | --- |
-| Sky gradients, aqua and lime glass, rounded bubbles and brighter controls. | Cool glass, blue bevels, compact corners and Segoe UI when installed. |
+| Frutiger Horizon wallpaper on New Chat, aqua and lime glass, and rounded bubbles. | Cool glass, blue bevels, compact corners and Segoe UI when installed. |
 | ![Frutiger Aero in the Electron test fixture](screenshots/frutiger-aero.png) | ![Vista Aero in the Electron test fixture](screenshots/vista-aero.png) |
 
 Screenshots were captured in stock specShell against a local sample conversation, with no account data. [Original appearance](screenshots/original.png) is also available. On Wayland, KWin supplies the window frame. The screenshots show the themed content inside that frame.

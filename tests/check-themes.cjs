@@ -27,7 +27,10 @@ async function run() {
       await fs.mkdir(styles, { recursive: true });
       if (theme !== 'original') {
         const palette = await fs.readFile(path.join(project, 'themes', theme + '.css'), 'utf8');
-        assert.doesNotMatch(palette + sharedCss, /@import\b|\burl\s*\(/i);
+        const cssWithoutEmbeddedWallpaper = (palette + sharedCss).replace(
+          /url\("data:image\/webp;base64,[A-Za-z0-9+/]+=*"\)/g, '',
+        );
+        assert.doesNotMatch(cssWithoutEmbeddedWallpaper, /@import\b|\burl\s*\(/i);
         await fs.writeFile(path.join(styles, 'custom.css'), palette + '\n' + sharedCss);
       }
       let shell;
@@ -54,6 +57,53 @@ async function run() {
         const editor = page.getByRole('textbox', { name: 'Message' });
         await editor.fill('A sample draft');
         assert.equal(await editor.inputValue(), 'A sample draft');
+        if (theme === 'frutiger-aero') {
+          const selectedLink = page.getByRole('link', { name: 'A weekend by the water' });
+          const selected = page.locator('.history-row').filter({ has: selectedLink });
+          const hoverLink = page.getByRole('link', { name: 'Notes for the studio' });
+          const hover = page.locator('.history-row').filter({ has: hoverLink });
+          const selectedBackground = await selected.evaluate(el => getComputedStyle(el).backgroundImage);
+          assert.match(selectedBackground, /201, 236, 158/);
+          assert.equal(await selectedLink.evaluate(el => getComputedStyle(el).backgroundImage), 'none');
+          await hoverLink.hover();
+          assert.match(await hover.evaluate(el => getComputedStyle(el).backgroundImage), /184, 233, 244/);
+          assert.equal(await hoverLink.evaluate(el => getComputedStyle(el).backgroundImage), 'none');
+          assert.equal(await hover.locator('.history-title').evaluate(el => getComputedStyle(el).backgroundImage), 'none');
+          await hover.getByRole('button', { name: 'Chat actions' }).hover();
+          await page.waitForFunction(() => [...document.querySelectorAll(".history-row")].some(row => row.matches(":hover") && getComputedStyle(row).backgroundImage !== "none"));
+          assert.match(await hover.evaluate(el => getComputedStyle(el).backgroundImage), /184, 233, 244/);
+          assert.equal(await hover.getByRole('button').evaluate(el => getComputedStyle(el).backgroundImage), 'none');
+          await selectedLink.hover();
+          assert.equal(await selected.evaluate(el => getComputedStyle(el).backgroundImage), selectedBackground);
+          await hover.evaluate(el => el.dataset.appActionSidebarThreadSelected = 'true');
+          assert.match(await hover.evaluate(el => getComputedStyle(el).backgroundImage), /201, 236, 158/);
+          await hover.evaluate(el => delete el.dataset.appActionSidebarThreadSelected);
+          await page.mouse.move(400, 90);
+          await editor.clear();
+          await editor.blur();
+          const main = page.locator('main');
+          const readBackground = () => main.evaluate(el => getComputedStyle(el).backgroundImage);
+          assert.doesNotMatch(await readBackground(), /data:image/);
+          const article = page.locator('article');
+          const conversation = await article.innerHTML();
+          await article.evaluate(article => {
+            const thread = article.parentElement;
+            article.replaceChildren(Object.assign(document.createElement('h1'), { textContent: 'What’s on your mind?' }));
+            article.style.textAlign = 'center';
+            thread.style.display = 'grid';
+            thread.style.placeItems = 'center';
+          });
+          const wallpaper = await readBackground();
+          assert.match(wallpaper, /data:image\/webp;base64,/);
+          assert.equal(await page.evaluate(async background => {
+            const img = new Image();
+            img.src = background.match(/url\("([^"]+)"\)/)[1];
+            await img.decode();
+            return img.naturalWidth > 0;
+          }, wallpaper), true);
+          await page.screenshot({ path: path.join(screenshotDir, 'frutiger-aero-new-chat.png') });
+          await article.evaluate((el, html) => { el.innerHTML = html; }, conversation);
+        }
         if (theme !== 'original') {
           await page.evaluate(() => document.documentElement.dataset.theme = 'dark');
           assert.equal(await readRadius(), '0px');

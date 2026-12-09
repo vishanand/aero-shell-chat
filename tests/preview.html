@@ -11,6 +11,10 @@
   aside nav { display: grid; gap: 5px }
   aside a { display: flex; gap: 12px; align-items: center; padding: 9px 12px; border-radius: var(--button-radius, 8px); color: inherit; text-decoration: none }
   aside a[aria-current] { background: #e7ebef }
+  .history-row { display: flex; align-items: center; border-radius: 8px }
+  .history-row:hover, .history-row[aria-current] { background: #e7ebef }
+  .history-row :is(a, .history-title) { flex: 1; min-width: 0 }
+  .history-row button { background: transparent; padding: 4px 8px }
   .identity { padding: 9px 10px; font-size: 22px; font-weight: 700; letter-spacing: -.5px }
   .section { font-size: 12px; font-weight: 650; color: #465c70; padding: 4px 12px }
   .account { margin-top: auto; padding: 12px; border-top: 1px solid #80aac180; font-size: 13px }
@@ -47,8 +51,8 @@
     </nav>
     <nav aria-label="Chat history">
       <div class="section">Recent conversations</div>
-      <a href="#thread" aria-current="page">A weekend by the water</a>
-      <a href="#notes">Notes for the studio</a>
+      <div class="history-row" data-sidebar-archive-chatgpt-id data-sidebar-cycle-item aria-current="page"><div class="history-title"><a data-interactive-row-link href="/c/weekend">A weekend by the water</a></div><button aria-label="Chat actions">•••</button></div>
+      <div class="history-row" data-app-action-sidebar-thread-row data-sidebar-cycle-item><div class="history-title"><a data-interactive-row-link href="https://chatgpt.com/c/notes">Notes for the studio</a></div><button aria-label="Chat actions">•••</button></div>
       <a href="#garden">Planning a balcony garden</a>
       <a href="#music">A rainy-day playlist</a>
     </nav>

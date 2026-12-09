@@ -26,8 +26,8 @@ html:not([data-theme="dark"]):not(.dark) {
   }
 
   #app-shell-sidebar :is(button, a):where(:hover, [aria-current="page"]) {
-    background: var(--aero-hover);
-    box-shadow: inset 0 0 0 1px var(--aero-border), inset 0 1px rgba(255, 255, 255, .92);
+    background: var(--aero-sidebar-row-background, var(--aero-hover));
+    box-shadow: var(--aero-sidebar-row-shadow, inset 0 0 0 1px var(--aero-border), inset 0 1px rgba(255, 255, 255, .92));
   }
 
   #app-shell-sidebar :is(button, a) svg,
