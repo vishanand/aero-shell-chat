@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aero theme preview</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: var(--text-primary, #262b30); font: 15px system-ui }
+  .shell { display: grid; grid-template-columns: min(25vw, 265px) 1fr; height: 100dvh }
+  aside { display: flex; flex-direction: column; padding: 18px 14px; gap: 18px; background: #f5f6f8 }
+  aside nav { display: grid; gap: 5px }
+  aside a { display: flex; gap: 12px; align-items: center; padding: 9px 12px; border-radius: var(--button-radius, 8px); color: inherit; text-decoration: none }
+  aside a[aria-current] { background: #e7ebef }
+  .identity { padding: 9px 10px; font-size: 22px; font-weight: 700; letter-spacing: -.5px }
+  .section { font-size: 12px; font-weight: 650; color: #465c70; padding: 4px 12px }
+  .account { margin-top: auto; padding: 12px; border-top: 1px solid #80aac180; font-size: 13px }
+  main { min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; background: #f7f8fa }
+  header strong { font-size: 15px }
+  button { font: inherit; border: 0; border-radius: 6px; padding: 7px 12px; color: inherit; background: #eef1f3; cursor: pointer }
+  [data-app-action-timeline-scroll] { overflow-y: auto; }
+  article { max-width: 760px; margin: auto; padding: 42px 28px; line-height: 1.65 }
+  h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px }
+  h2 { font-size: 21px; line-height: 1.3; margin: 25px 0 7px }
+  p { margin: 0 0 13px }
+  .intro { color: var(--text-secondary, #465c70); margin-bottom: 28px }
+  [data-user-message-bubble] { margin: 18px 0 25px auto; width: fit-content; max-width: 90%; padding: 9px 14px; background: #edf1f5 }
+  .toolbar { display: flex; gap: 8px; padding-top: 10px; }
+  form { padding: 13px 20px 20px; width: min(100%, 774px); margin: auto }
+  form > div { display: flex; align-items: end; gap: 12px; background: #fff; border: 1px solid #d2dcdf; padding: 12px }
+  textarea { display: block; flex: 1; resize: vertical; height: 48px; min-width: 0; border: 0; font: inherit; color: inherit; background: transparent }
+  .note { text-align: center; font-size: 11px; margin: 7px 0 0; color: #465c70 }
+  svg { width: 18px; height: 18px; stroke-width: 1.5; flex: none; }
+  @media (max-width: 620px) {
+    .shell { grid-template-columns: 1fr }
+    aside { display: none }
+    article { padding: 26px 16px }
+  }
+</style>
+<div class="shell">
+  <aside id="app-shell-sidebar">
+    <div class="identity">Chat workspace</div>
+    <nav aria-label="Workspace">
+      <a href="#new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>New chat</a>
+      <a href="#library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>Search chats</a>
+      <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 18V6h7l2 2h9v10z"/></svg>Projects</a>
+    </nav>
+    <nav aria-label="Chat history">
+      <div class="section">Recent conversations</div>
+      <a href="#thread" aria-current="page">A weekend by the water</a>
+      <a href="#notes">Notes for the studio</a>
+      <a href="#garden">Planning a balcony garden</a>
+      <a href="#music">A rainy-day playlist</a>
+    </nav>
+    <div class="account">Theme preview profile</div>
+  </aside>
+  <main>
+    <header data-app-shell-main-titlebar>
+      <strong>Conversation</strong>
+      <div><button>Share</button> <button aria-label="More actions">•••</button></div>
+    </header>
+    <div data-app-action-timeline-scroll tabindex="0" id="thread">
+      <article>
+        <h1>A weekend by the water</h1>
+        <p class="intro">A short conversation about taking the slow route.</p>
+        <p data-user-message-bubble>What would make a rainy weekend by the lake feel special?</p>
+        <h2>Start at the lakeshore</h2>
+        <p>Take a long, unhurried walk while the water is still. Bring a thermos, a dry pair of socks, and a notebook for whatever you notice along the way.</p>
+        <h2>Make an afternoon indoors</h2>
+        <p>Find a window seat, put a record on, and cook something that can simmer while you read. If the clouds lift, head back out just before sunset.</p>
+        <div class="toolbar"><button type="button" id="copy">Copy</button><button type="button">Save</button></div>
+      </article>
+    </div>
+    <form data-chatgpt-composer>
+      <div><textarea aria-label="Message" placeholder="Write a follow-up…"></textarea><button data-testid="send-button">Send</button></div>
+      <p class="note">Local theme test · sample conversation</p>
+    </form>
+  </main>
+</div>
+<script>
+  document.querySelector('form').addEventListener('submit', event => event.preventDefault());
+  document.querySelector('#copy').addEventListener('click', () => navigator.clipboard.writeText('Start at the lakeshore'));
+</script>
+</html>

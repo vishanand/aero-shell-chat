@@ -1,0 +1,52 @@
+#!/bin/sh
+set -eu
+root="${XDG_DATA_HOME:-$HOME/.local/share}/aero-shell-chat"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/aero-shell-chat"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/aero-shell-chat"
+styles="$config/specshell/styles"
+
+set_theme() {
+  case "$1" in
+    original|frutiger-aero|vista-aero) ;;
+    *) printf 'Unknown theme: %s\n' "$1" >&2; exit 2 ;;
+  esac
+  mkdir -p "$styles"
+  if [ "$1" = original ]; then
+    rm -f "$styles/custom.css"
+  else
+    tmp=$(mktemp "$styles/.custom.XXXXXX")
+    trap 'rm -f "$tmp"' EXIT HUP INT TERM
+    cat "$root/themes/$1.css" "$root/themes/shared.css" > "$tmp"
+    mv -f "$tmp" "$styles/custom.css"
+    trap - EXIT HUP INT TERM
+  fi
+  printf '%s\n' "$1" > "$config/appearance"
+}
+
+case "${1:-launch}" in
+  choose)
+    current=$(cat "$config/appearance" 2>/dev/null || printf original)
+    choice=$(kdialog --title 'Aero Shell Appearance' --default "$current" --menu \
+      'Choose the appearance for the next launch.' \
+      frutiger-aero 'Frutiger Aero' vista-aero 'Windows Vista Aero' original 'Original') || exit 0
+    set_theme "$choice"
+    kdialog --title 'Aero Shell Appearance' --msgbox 'If specShell is open, press Ctrl+Q and launch it again to apply the theme.'
+    exit
+    ;;
+  theme)
+    set_theme "${2:?Choose frutiger-aero, vista-aero, or original}"
+    exit
+    ;;
+  launch) ;;
+  *) printf 'Usage: %s [launch|choose|theme NAME]\n' "$0" >&2; exit 2 ;;
+esac
+
+export XDG_CONFIG_HOME="$config"
+export XDG_DATA_HOME="$root/profile"
+export XDG_CACHE_HOME="$cache"
+export NODE_ENV=production
+unset SPECSHELL_E2E_URL NODE_OPTIONS ELECTRON_RUN_AS_NODE ELECTRON_NO_SANDBOX
+if [ "${XDG_SESSION_TYPE:-}" = wayland ]; then
+  exec "$root/app/node_modules/electron/dist/electron" --ozone-platform=wayland "$root/app"
+fi
+exec "$root/app/node_modules/electron/dist/electron" "$root/app"

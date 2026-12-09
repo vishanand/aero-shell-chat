@@ -1,0 +1,24 @@
+/* Frutiger Aero · luminous water, sky and spring-green glass. */
+:root {
+  --aero-font: "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --aero-radius: 12px;
+  --aero-composer-radius: 22px;
+  --aero-menu-radius: 12px;
+  --aero-border: #a0c4d8;
+  --aero-button-border: #79b3d4;
+  --aero-icon: #1682ad;
+  --aero-icon-alternate: #427939;
+  --aero-scroll: #73b7d3;
+  --aero-navigation:
+    radial-gradient(circle at 84% 14%, #fff8 0 12px, #fff3 13px 18px, transparent 19px),
+    radial-gradient(circle at 72% 19%, #fff8 0 4px, transparent 5px),
+    radial-gradient(circle at 14% 78%, #fff9 0 24px, #fff5 25px 30px, transparent 32px),
+    radial-gradient(ellipse at 0 100%, #c9ef9a, transparent 62%),
+    radial-gradient(ellipse at 110% 48%, #a6e6e1, transparent 60%),
+    linear-gradient(163deg, #dff7ff, #b7e9fa 30%, #f2fbff 58%, #d2eff4);
+  --aero-toolbar: linear-gradient(180deg, #fff 0%, #edfaff 48%, #d7f0fb 49%, #eaffff 100%);
+  --aero-button: linear-gradient(180deg, #fff 0%, #e6fbff 48%, #b9e8f8 49%, #daf7ff 86%, #efffff);
+  --aero-hover: linear-gradient(180deg, #fbfff4, #e2f5b8 49%, #c9eb9c 51%, #e7f9d9);
+  --aero-bubble: linear-gradient(180deg, #f8fdff, #e4f8fc 56%, #d9f0f6);
+  --aero-menu: linear-gradient(155deg, #fff, #f5fcff 67%, #eaf8ed);
+}

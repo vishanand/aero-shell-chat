@@ -1,0 +1,99 @@
+/* Shared light-mode surfaces. Target semantic hooks; let ChatGPT own the layout. */
+html:not([data-theme="dark"]):not(.dark) {
+  --text-primary: #18334a;
+  --text-secondary: #405a6c;
+  --text-tertiary: #4c6478;
+  --main-surface-primary: #fff;
+  --main-surface-secondary: #eff8fc;
+  --sidebar-surface-primary: transparent;
+  --sidebar-surface-secondary: #e6f5fc;
+  --border-light: var(--aero-border);
+  --border-medium: var(--aero-border);
+  --button-radius: var(--aero-radius);
+  --composer-radius: var(--aero-composer-radius);
+  --menu-radius: var(--aero-menu-radius);
+  --popover-radius: var(--aero-menu-radius);
+  color-scheme: light;
+  scrollbar-color: var(--aero-scroll) #eef6fa;
+
+  body { font-family: var(--aero-font); }
+  main { background: #fff; }
+
+  #app-shell-sidebar {
+    background: var(--aero-navigation);
+    border-inline-end: 1px solid var(--aero-border);
+    box-shadow: inset -1px 0 rgba(255, 255, 255, .75);
+  }
+
+  #app-shell-sidebar :is(button, a):where(:hover, [aria-current="page"]) {
+    background: var(--aero-hover);
+    box-shadow: inset 0 0 0 1px var(--aero-border), inset 0 1px rgba(255, 255, 255, .92);
+  }
+
+  #app-shell-sidebar :is(button, a) svg,
+  [data-app-shell-main-titlebar] button svg {
+    color: var(--aero-icon);
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .85));
+  }
+
+  #app-shell-sidebar :where(nav, [role="navigation"]) :is(button, a):nth-child(3n + 2) svg {
+    color: var(--aero-icon-alternate);
+  }
+
+  [data-app-shell-main-titlebar] {
+    background: var(--aero-toolbar);
+    box-shadow: 0 1px var(--aero-border), inset 0 1px #fff;
+  }
+
+  [data-app-shell-main-titlebar] button:not([disabled], [aria-disabled="true"]),
+  form[data-chatgpt-composer] button[data-testid="send-button"]:not([disabled]) {
+    border-radius: var(--aero-radius);
+    background: var(--aero-button);
+    color: #123d60;
+    box-shadow: inset 0 0 0 1px var(--aero-button-border), inset 0 2px 0 rgba(255, 255, 255, .84), 0 1px 2px #1c466a25;
+  }
+
+  [data-app-shell-main-titlebar] button:not([disabled], [aria-disabled="true"]):hover,
+  form[data-chatgpt-composer] button[data-testid="send-button"]:not([disabled]):hover {
+    background: var(--aero-hover);
+  }
+
+  form[data-chatgpt-composer] > div {
+    border-radius: var(--aero-composer-radius);
+    box-shadow: inset 0 0 0 1px var(--aero-border), 0 3px 12px #254a6e23;
+    background-color: #fff;
+  }
+
+  [data-user-message-bubble] {
+    color: #17384b;
+    border-radius: var(--aero-radius);
+    background: var(--aero-bubble);
+    box-shadow: inset 0 0 0 1px var(--aero-border), inset 0 1px rgba(255, 255, 255, .92);
+  }
+
+  :is([role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] [data-state="open"]):not(dialog) {
+    border-radius: var(--aero-menu-radius);
+  }
+
+  :is([role="menu"], [role="listbox"]) {
+    background: var(--aero-menu);
+    box-shadow: 0 6px 18px #173c602a, inset 0 0 0 1px var(--aero-border);
+  }
+
+  :is([role="menuitem"], [role="option"]):is([data-highlighted], :hover) {
+    background: var(--aero-hover);
+  }
+
+  :where(#app-shell-sidebar, [data-app-shell-main-titlebar], form[data-chatgpt-composer])
+  :is(button, a, input, [role="textbox"]):focus-visible {
+    outline: 2px solid #176093;
+    outline-offset: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  html :where(#app-shell-sidebar, [data-app-shell-main-titlebar], [data-user-message-bubble]) {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}

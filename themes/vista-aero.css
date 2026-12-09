@@ -1,0 +1,36 @@
+/* Windows Vista Aero inspired · cool glass, etched edges, restrained highlights. */
+:root {
+  --aero-font: "Segoe UI", "Carlito", "Noto Sans", system-ui, sans-serif;
+  --aero-radius: 4px;
+  --aero-composer-radius: 6px;
+  --aero-menu-radius: 4px;
+  --aero-border: #9aacbd;
+  --aero-button-border: #7899b6;
+  --aero-icon: #225d8f;
+  --aero-icon-alternate: #3e657d;
+  --aero-scroll: #879fb7;
+  --aero-navigation:
+    linear-gradient(125deg, #ffffff6e 0%, #eff7ff10 30%, #fff8 55%, #ffffff0a 70%),
+    linear-gradient(180deg, #d8eaf8 0%, #b3cce2 17%, #e9f3fb 43%, #e0ecf6 75%, #c5d8e8);
+  --aero-toolbar: linear-gradient(180deg, #fcfdff, #e5eef7 49%, #cfddeb 50%, #e5eff7);
+  --aero-button: linear-gradient(180deg, #fbfeff, #e5f2fd 47%, #b9d6ee 49%, #e0effa);
+  --aero-hover: linear-gradient(180deg, #f7fdff, #e2f5ff 45%, #b4d9f3 50%, #d5efff);
+  --aero-bubble: linear-gradient(180deg, #f8fcff, #ebf3fa 52%, #e0edf8);
+  --aero-menu: linear-gradient(180deg, #fff, #f1f6fa);
+}
+
+html:not([data-theme="dark"]):not(.dark) :where(#app-shell-sidebar, [data-app-shell-main-titlebar]) input {
+  border: 1px solid #98aabc;
+  border-top-color: #788d9f;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #eef3f9, #fff 33%);
+}
+
+html:not([data-theme="dark"]):not(.dark) :where(#app-shell-sidebar, [data-app-action-timeline-scroll])::-webkit-scrollbar {
+  width: 13px;
+}
+html:not([data-theme="dark"]):not(.dark) :where(#app-shell-sidebar, [data-app-action-timeline-scroll])::-webkit-scrollbar-thumb {
+  border: 1px solid #92a6bb;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f2f8fd, #cbdceb 48%, #afc6dd 53%, #e4eff7);
+}
